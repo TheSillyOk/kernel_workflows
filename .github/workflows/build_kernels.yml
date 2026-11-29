@@ -105,9 +105,9 @@ jobs:
           - type: xxKSU
             ksu: true
             exclude: susfs
-            repo: "backslashxx/KernelSU"
+            repo: "TheSillyOk/xxKSU"
             folder: "KernelSU"
-            branch: "master"
+            branch: "xx"
 #            kernel_patches: "scope-min-hooks-v1.9.patch"
             extra_configs: "CONFIG_KSU_TAMPER_SYSCALL_TABLE=y"
             ak3_suffix: "-xxKSU"
@@ -389,9 +389,9 @@ jobs:
           echo "BakaSU_URL=$BakaSU_URL" >> $GITHUB_ENV
           echo "BakaSU_V=$(./sh/get_ksuver.sh "Baka-SU" "BakaSU" "main")" >> $GITHUB_ENV
 
-          xxKSU_URL=$(git ls-remote https://github.com/backslashxx/KernelSU HEAD | awk '{print "https://github.com/backslashxx/KernelSU/commit/"$1}')
+          xxKSU_URL=$(git ls-remote https://github.com/TheSillyOk/xxKSU HEAD | awk '{print "https://github.com/backslashxx/KernelSU/commit/"$1}')
           echo "xxKSU_URL=$xxKSU_URL" >> $GITHUB_ENV
-          echo "xxKSU_V=$(./sh/get_ksuver.sh "backslashxx" "KernelSU" "master")" >> $GITHUB_ENV
+          echo "xxKSU_V=$(./sh/get_ksuver.sh "TheSillyOk" "xxKSU" "xx")" >> $GITHUB_ENV
 
       - name: Generate Release Body
         id: release_body
@@ -408,7 +408,7 @@ jobs:
           KSU Managers:
           -> BakaSU (\`BakaSU\`) [Manager](https://nightly.link/Baka-SU/BakaSU/workflows/build-manager/main/Manager-release.zip) [CI Channel](https://t.me/BakaSU_Grp/4)
           -> KernelSU-Next (\`KSUN\`): [Releases](https://github.com/rifsxd/KernelSU-Next/releases) / [CI builds](https://t.me/ksunext_ci)
-          -> xx's KernelSU (\`xxKSU\`): [Releases](https://github.com/backslashxx/KernelSU/releases) / [KowSU](https://t.me/kowsu_build)
+          -> xx's KernelSU (\`xxKSU\`): [KowSU](https://t.me/kowsu_build) / Official KSU
 
           Versions used for KernelSU variants:
           -> BakaSU (\`BakaSU\`): [${{ env.BakaSU_V }}](${{ env.BakaSU.URL }})
