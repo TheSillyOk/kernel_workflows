@@ -241,6 +241,13 @@ jobs:
             cd "${{ env.kernel_folder }}"
           fi
 
+          if [[ "${{ matrix.build.type }}" == "BakaSU" ]]; then
+            sed -i 's/static void security_dump_masked_av/void security_dump_masked_av/' security/selinux/ss/services.c || true
+            sed -i 's/static void context_struct_compute_av/void context_struct_compute_av/' security/selinux/ss/services.c || true
+            sed -i 's/static int inode_doinit_with_dentry/int inode_doinit_with_dentry/' security/selinux/hooks.c || true
+            sed -i 's/static int selinux_inode_setxattr/int selinux_inode_setxattr/' security/selinux/hooks.c || true
+          fi
+
           if [[ -n "${{ matrix.build.ksu_patches }}" ]]; then
             cd "${{ matrix.build.folder }}"
             for patch_name in ${{ matrix.build.ksu_patches }}; do
