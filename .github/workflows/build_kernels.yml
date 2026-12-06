@@ -384,19 +384,17 @@ jobs:
           fi
           echo "tg_title=$title" >> $GITHUB_ENV
 
+          set +e
+
           KSUN_URL=$(git ls-remote https://github.com/KernelSU-Next/KernelSU-Next.git legacy | awk '{print "https://github.com/KernelSU-Next/KernelSU-Next/commit/"$1}')
           echo "KSUN_URL=$KSUN_URL" >> $GITHUB_ENV
           echo "KSUN_V=$(./sh/get_ksuver.sh "KernelSU-Next" "KernelSU-Next" "legacy")" >> $GITHUB_ENV
-
-          RKSU_URL=$(git ls-remote https://github.com/rsuntk/KernelSU HEAD | awk '{print "https://github.com/rsuntk/KernelSU/commit/"$1}')
-          echo "RKSU_URL=$RKSU_URL" >> $GITHUB_ENV
-          echo "RKSU_V=$(./sh/get_ksuver.sh "rsuntk" "KernelSU" "main")" >> $GITHUB_ENV
 
           BakaSU_URL=$(git ls-remote https://github.com/Baka-SU/BakaSU main | awk '{print "https://github.com/Baka-SU/BakaSU/commit/"$1}')
           echo "BakaSU_URL=$BakaSU_URL" >> $GITHUB_ENV
           echo "BakaSU_V=$(./sh/get_ksuver.sh "Baka-SU" "BakaSU" "main")" >> $GITHUB_ENV
 
-          xxKSU_URL=$(git ls-remote https://github.com/TheSillyOk/xxKSU HEAD | awk '{print "https://github.com/backslashxx/KernelSU/commit/"$1}')
+          xxKSU_URL=$(git ls-remote https://github.com/TheSillyOk/xxKSU HEAD | awk '{print "https://github.com/TheSillyOk/xxKSU/commit/"$1}')
           echo "xxKSU_URL=$xxKSU_URL" >> $GITHUB_ENV
           echo "xxKSU_V=$(./sh/get_ksuver.sh "TheSillyOk" "xxKSU" "xx")" >> $GITHUB_ENV
 
